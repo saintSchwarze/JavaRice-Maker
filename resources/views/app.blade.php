@@ -37,7 +37,14 @@
         @fonts
 
         @viteReactRefresh
-        @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
+        @php
+            $pagePath = "resources/js/pages/{$page['component']}.tsx";
+
+            if (! file_exists(resource_path("js/pages/{$page['component']}.tsx"))) {
+                $pagePath = "resources/js/pages/{$page['component']}.jsx";
+            }
+        @endphp
+        @vite(['resources/css/app.css', 'resources/js/app.tsx', $pagePath])
         <x-inertia::head>
             <title>{{ config('app.name', 'Laravel') }}</title>
         </x-inertia::head>
