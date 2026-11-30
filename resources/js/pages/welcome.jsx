@@ -23,19 +23,19 @@ const steps = [
     { title: 'Season & serve', time: 2, description: 'Drizzle in soy sauce. Season with salt and pepper, then toss for 1–2 minutes until piping hot. Finish with green onion or fried garlic.', cue: 'Best served hot, alongside grilled meat or whatever you love.' },
 ];
 
-function quantity(amount: number, servings: number) {
+function quantity(amount, servings) {
     if (amount === 0) return '';
     const value = amount * servings / 4;
     const whole = Math.floor(value);
     const fraction = value - whole;
-    const fractions: Record<string, string> = { '0.25': '¼', '0.5': '½', '0.75': '¾' };
+    const fractions = { '0.25': '¼', '0.5': '½', '0.75': '¾' };
     const part = fractions[String(fraction)] ?? (fraction ? String(Number(fraction.toFixed(2))) : '');
     return `${whole || ''}${part}` || String(value);
 }
 
 export default function Welcome() {
     const [servings, setServings] = useState(4);
-    const [checked, setChecked] = useState<string[]>([]);
+    const [checked, setChecked] = useState([]);
     const [activeStep, setActiveStep] = useState(0);
     const [seconds, setSeconds] = useState(0);
     const [timerOn, setTimerOn] = useState(false);
@@ -71,8 +71,8 @@ export default function Welcome() {
     }, [seconds, sound]);
 
     const progress = useMemo(() => checked.length, [checked]);
-    const toggleIngredient = (id: string) => setChecked((items) => items.includes(id) ? items.filter((item) => item !== id) : [...items, id]);
-    const beginStep = (index: number) => {
+    const toggleIngredient = (id) => setChecked((items) => items.includes(id) ? items.filter((item) => item !== id) : [...items, id]);
+    const beginStep = (index) => {
         setStarted(true);
         setActiveStep(index);
         setTimerFinished(false);
